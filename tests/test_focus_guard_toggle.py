@@ -79,6 +79,19 @@ try:
         if not extension_id:
             raise RuntimeError("extension worker not found")
 
+        worker_target = next(t for t in targets() if t["type"] == "service_worker" and extension_id in t["url"])
+        worker = websocket.create_connection(worker_target["webSocketDebuggerUrl"], timeout=5)
+        try:
+            registered = call(worker, "Runtime.evaluate", {
+                "expression": "chrome.scripting.getRegisteredContentScripts().then(scripts => scripts.length)",
+                "returnByValue": True,
+                "awaitPromise": True,
+            })["result"].get("value")
+            if registered != 0:
+                raise RuntimeError(f"obsolete dynamic scripts remain: {registered}")
+        finally:
+            worker.close()
+
         popup_url = f"chrome-extension://{extension_id}/popup.html"
         popup_id = call(browser, "Target.createTarget", {"url": popup_url})["targetId"]
         until(lambda: any(t.get("id") == popup_id for t in targets()), True, "popup target")

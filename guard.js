@@ -1,4 +1,6 @@
 (() => {
+  if (window.__focusGuardInstalledV15) return;
+  Object.defineProperty(window, '__focusGuardInstalledV15', {value: true});
   // Keep listeners installed in every tab. OFF lets browser events through.
   let enabled = true;
   const nativeAdd = EventTarget.prototype.addEventListener;

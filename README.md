@@ -59,8 +59,14 @@ jarayonda tablar qayta yuklanmadi.
 
 - `guard.js` — sahifaning MAIN muhitida fokus va ko'rinish signallarini boshqaradi.
 - `bridge.js` — ON/OFF holatini brauzer xotirasidan barcha ochiq tab va freymlarga uzatadi.
-- `background.js` — skriptlarni ro'yxatdan o'tkazadi va panel badge holatini yangilaydi.
+- `manifest.json` — sahifa skriptlarini brauzer ishga tushishi bilan yuklaydi.
+- `background.js` — eski dinamik skriptlarni olib tashlaydi va panel badge holatini yangilaydi.
 - `popup.html`, `popup.css`, `popup.js` — ON/OFF boshqaruv oynasi.
+
+v1.5 da sahifa skriptlari service worker ishga tushishini kutmaydi. Shu sabab
+brauzer qayta ochilganda ham yangi HTTP/HTTPS sahifalarga avtomatik yuklanadi.
+Avvalgi versiyadan yangilanganda `Extensions` sahifasida **Reload** ni bosing,
+so'ng eski ochiq tablarni bir marta yangilang.
 
 ## Sinov
 

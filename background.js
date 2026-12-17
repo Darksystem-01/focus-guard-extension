@@ -1,8 +1,4 @@
-const MATCHES = ['http://*/*', 'https://*/*'];
-const SCRIPTS = [
-  {id: 'tabs-test-focus-guard', js: ['guard.js'], world: 'MAIN'},
-  {id: 'tabs-test-focus-bridge', js: ['bridge.js'], world: 'ISOLATED'},
-];
+const OLD_SCRIPT_IDS = ['tabs-test-focus-guard', 'tabs-test-focus-bridge'];
 
 let pending = Promise.resolve();
 function queue(task) {
@@ -16,25 +12,10 @@ async function isEnabled() {
   return stored.enabled === true;
 }
 
-async function ensureScripts() {
-  const existing = await chrome.scripting.getRegisteredContentScripts({ids: SCRIPTS.map(s => s.id)});
-  const byId = new Map(existing.map(s => [s.id, s]));
-  for (const script of SCRIPTS) {
-    const definition = {
-      ...script,
-      matches: MATCHES,
-      runAt: 'document_start',
-      persistAcrossSessions: true,
-      allFrames: true,
-      matchOriginAsFallback: true,
-    };
-    const current = byId.get(script.id);
-    if (!current) {
-      await chrome.scripting.registerContentScripts([definition]);
-    } else if (JSON.stringify([...current.matches].sort()) !== JSON.stringify([...MATCHES].sort()) ||
-               !current.allFrames || !current.matchOriginAsFallback || current.world !== script.world) {
-      await chrome.scripting.updateContentScripts([definition]);
-    }
+async function removeOldScripts() {
+  const existing = await chrome.scripting.getRegisteredContentScripts({ids: OLD_SCRIPT_IDS});
+  if (existing.length) {
+    await chrome.scripting.unregisterContentScripts({ids: existing.map(script => script.id)});
   }
 }
 
@@ -45,14 +26,14 @@ async function setBadge(enabled) {
 
 chrome.runtime.onInstalled.addListener(() => {
   queue(async () => {
-    await ensureScripts();
+    await removeOldScripts();
     await setBadge(await isEnabled());
   }).catch(console.error);
 });
 
 chrome.runtime.onStartup.addListener(() => {
   queue(async () => {
-    await ensureScripts();
+    await removeOldScripts();
     await setBadge(await isEnabled());
   }).catch(console.error);
 });
@@ -60,7 +41,6 @@ chrome.runtime.onStartup.addListener(() => {
 chrome.runtime.onMessage.addListener((message, _sender, respond) => {
   if (!message || !['get-status', 'set-status'].includes(message.type)) return false;
   queue(async () => {
-    await ensureScripts();
     if (message.type === 'get-status') {
       const enabled = await isEnabled();
       await setBadge(enabled);
