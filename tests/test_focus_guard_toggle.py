@@ -86,6 +86,7 @@ try:
         popup = websocket.create_connection(popup_target["webSocketDebuggerUrl"], timeout=5)
         try:
             until(lambda: evaluate(popup, "document.body?.dataset.enabled"), "true", "popup initial ON")
+            until(lambda: evaluate(popup, "document.getElementById('access-card').hidden"), True, "all-site access")
             print("initial", evaluate(popup, "({state:document.body.dataset.enabled,pill:document.getElementById('state-pill').textContent})"))
 
             call(popup, "Emulation.setDeviceMetricsOverride", {"width": 360, "height": 600, "deviceScaleFactor": 1, "mobile": False})

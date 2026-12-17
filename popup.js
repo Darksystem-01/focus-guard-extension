@@ -5,6 +5,9 @@ const pill = document.getElementById('state-pill');
 const title = document.getElementById('status-title');
 const description = document.getElementById('status-description');
 const notice = document.getElementById('notice');
+const accessCard = document.getElementById('access-card');
+const grantAccess = document.getElementById('grant-access');
+const ORIGINS = ['http://*/*', 'https://*/*'];
 
 let enabled = false;
 
@@ -32,6 +35,7 @@ async function initialize() {
   try {
     const response = await request({type: 'get-status'});
     render(response.enabled);
+    await checkAccess();
   } catch (error) {
     notice.textContent = `Xatolik: ${error.message}`;
     notice.classList.add('error');
@@ -39,6 +43,32 @@ async function initialize() {
     description.textContent = 'Extensions sahifasida kengaytmani qayta yuklang.';
   }
 }
+
+async function checkAccess() {
+  const allowed = await chrome.permissions.contains({origins: ORIGINS});
+  accessCard.hidden = allowed;
+  if (!allowed) notice.textContent = 'Sayt ruxsati cheklangan. ON hozir barcha sahifalarda ishlamaydi.';
+  return allowed;
+}
+
+grantAccess.addEventListener('click', async () => {
+  grantAccess.disabled = true;
+  notice.classList.remove('error');
+  notice.textContent = 'Brauzer ruxsat so‘rovi kutilmoqda…';
+  try {
+    const granted = await chrome.permissions.request({origins: ORIGINS});
+    if (granted && await checkAccess()) {
+      notice.textContent = 'Ruxsat berildi. Ochiq sahifalarni bir marta yangilang.';
+    } else {
+      notice.textContent = 'Ruxsat berilmadi. Extensions → Focus Guard → Site access → On all sites ni tanlang.';
+    }
+  } catch (error) {
+    notice.textContent = `Ruxsat xatosi: ${error.message}. Extensions → Focus Guard → Site access ni tekshiring.`;
+    notice.classList.add('error');
+  } finally {
+    grantAccess.disabled = false;
+  }
+});
 
 power.addEventListener('click', async () => {
   power.disabled = true;

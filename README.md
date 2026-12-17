@@ -1,6 +1,6 @@
 # Tabs Test Focus Guard
 
-Chromium asosidagi Chrome va Brave uchun ochiq kodli Manifest V3 kengaytma.
+Chrome, Brave va boshqa Chromium brauzerlari uchun ochiq kodli Manifest V3 kengaytma.
 Kod foydalanuvchining brauzerida ishlaydi; hisob, server yoki telemetriya yo'q.
 
 Bu Chrome/Brave kengaytmasi yoqilganda barcha HTTP va HTTPS sahifalarida
@@ -26,6 +26,19 @@ O'rnatish: `chrome://extensions` yoki `brave://extensions` sahifasini oching,
 **Developer mode** ni yoqing, **Load unpacked** ni bosing va shu papkani
 tanlang. Keyin test sahifasini qayta yuklang. Olib tashlash uchun kengaytmani
 Extensions sahifasida o'chiring.
+
+Kengaytma har bir brauzerga alohida o'rnatiladi. Brave'da o'rnatilgan nusxa
+Chrome'da avtomatik paydo bo'lmaydi. Popupda **Saytlarga ruxsat cheklangan**
+chiqsa, **Barcha saytlarga ruxsat berish** tugmasini bosing va brauzer
+so'rovini tasdiqlang. Agar brauzer so'rovni bermasa, Extensions → Focus Guard
+→ Details → Site access → **On all sites** ni tanlang. Ruxsat berilgach,
+allaqachon ochiq sahifalarni bir marta yangilang.
+
+Firefox uchun background script mosligi qo'shilgan, lekin hozirgi paket
+Firefox'da real sinovdan o'tmagan. Firefox'da vaqtinchalik o'rnatish
+`about:debugging#/runtime/this-firefox` → Load Temporary Add-on →
+`manifest.json` orqali bajariladi va brauzer qayta ochilganda takrorlash
+kerak bo'ladi.
 
 Avvalgi versiyasini shu papkadan yuklagan bo'lsangiz, `Extensions`
 sahifasida kengaytma kartasidagi **Reload** tugmasini bir marta bosing.
