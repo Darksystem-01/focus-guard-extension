@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Focus Guard</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="popup.js" defer></script>
+</head>
+<body data-enabled="loading">
+  <div class="ambient" aria-hidden="true"></div>
+  <div class="shell">
+    <header class="header">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none">
+          <path d="M16 3.5 27 8v8.3c0 6.5-4.5 10.3-11 12.2C9.5 26.6 5 22.8 5 16.3V8L16 3.5Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M16 10v8M12 13a6 6 0 1 0 8 0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="brand-copy">
+        <span class="eyebrow">TABS TEST · EXTENSION</span>
+        <h1>Focus Guard</h1>
+      </div>
+      <span class="version">v1.4.1</span>
+    </header>
+
+    <main>
+      <section class="status-card" aria-labelledby="status-title">
+        <div class="status-heading">
+          <span class="status-kicker"><span class="status-dot" aria-hidden="true"></span> JORIY HOLAT</span>
+          <span class="status-pill" id="state-pill">...</span>
+        </div>
+        <div class="power-row">
+          <div>
+            <h2 id="status-title">Yuklanmoqda</h2>
+            <p id="status-description">Kengaytma holati tekshirilmoqda.</p>
+          </div>
+          <button class="switch" id="power-switch" type="button" role="switch" aria-checked="false" aria-label="Focus Guard yoqish yoki o‘chirish" disabled>
+            <span class="switch-thumb" aria-hidden="true"></span>
+          </button>
+        </div>
+      </section>
+
+      <div class="section-label">SINOV SAHIFALARI · HTTP/HTTPS QAMROVI</div>
+      <div class="target-card">
+        <div class="target-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6"/><path d="M3.8 12h16.4M12 3.5c2 2.3 3 5.1 3 8.5s-1 6.2-3 8.5c-2-2.3-3-5.1-3-8.5s1-6.2 3-8.5Z" stroke="currentColor" stroke-width="1.5"/></svg>
+        </div>
+        <div class="target-copy">
+          <strong>tabs-test demo</strong>
+          <span>jasonli0616.github.io/tabs-test</span>
+        </div>
+        <span class="target-check" aria-hidden="true">✓</span>
+      </div>
+
+      <div class="target-card">
+        <div class="target-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6"/><path d="M3.8 12h16.4M12 3.5c2 2.3 3 5.1 3 8.5s-1 6.2-3 8.5c-2-2.3-3-5.1-3-8.5s1-6.2 3-8.5Z" stroke="currentColor" stroke-width="1.5"/></svg>
+        </div>
+        <div class="target-copy">
+          <strong>Tab Switch Counter</strong>
+          <span>udityaprakash.github.io/tab-switch-counter</span>
+        </div>
+        <span class="target-check" aria-hidden="true">✓</span>
+      </div>
+
+      <button class="open-button" id="open-test" type="button">
+        Birinchi testni ochish
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="open-button" id="open-test-2" type="button">
+        Ikkinchi testni ochish
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <p class="notice" id="notice" role="status">ON/OFF barcha ochiq tablarda darhol ishlaydi.</p>
+    </main>
+  </div>
+</body>
+</html>
