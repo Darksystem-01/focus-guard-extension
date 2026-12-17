@@ -76,9 +76,12 @@ Masalan, virtual muhitda `python -m pip install websocket-client`.
 ```bash
 CHROME_BIN=/path/to/chromium python3 tests/test_focus_guard.py
 CHROME_BIN=/path/to/chromium python3 tests/test_focus_guard_toggle.py
+CHROME_BIN=/path/to/chromium python3 tests/test_focus_guard_restart.py
 ```
 
 Birinchi skript demo sahifani kengaytmasiz va kengaytma bilan solishtiradi.
 Ikkinchisi ON/OFF holatining bir nechta ochiq tabga qayta yuklashsiz yetishini
-sinaydi. Sinovlar vaqtinchalik brauzer profilidan foydalanadi. Test saytlarining
+sinaydi. Uchinchisi brauzerni to'liq yopib qayta ochganda OFF holati saqlanishini
+va keyin ON qilinganda yangi tab almashishi to'xtashini tekshiradi.
+Sinovlar vaqtinchalik brauzer profilidan foydalanadi. Test saytlarining
 o'zi o'zgarsa, natija ham o'zgarishi mumkin.
